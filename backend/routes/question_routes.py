@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from services.question_service import extract_callsign
 from services.opensky_service import get_flight_by_callsign
@@ -17,14 +17,20 @@ async def ask(request: QuestionRequest):
         return {
             "message": "I couldn't identify a flight callsign."
         }
+    try:
+        flight_data= await get_flight_by_callsign(callsign)
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Opensky service is unavailable"
+        )
 
-    flight_data= await get_flight_by_callsign(callsign)
 
     if flight_data is None:
-        return {
-            "callsign" : callsign,
-            "message" :"Flight not found"
-        }
+        raise HTTPException(
+            status_code=404,
+            detail="Flight not found"
+        )
 
 
     return {
