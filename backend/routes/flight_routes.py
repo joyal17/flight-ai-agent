@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException
-
+from fastapi import APIRouter, HTTPException ,Path
+from validators.callsign_validator import CALLSIGN_PATTERN
 from services.opensky_service import (
     get_all_flights,
     get_flight_by_callsign
@@ -19,7 +19,10 @@ async def flights():
 
 
 @router.get("/flight/{callsign}")
-async def flight(callsign: str):
+async def flight(callsign: str = Path(
+    min_length=3,
+    max_length=8,
+    pattern=CALLSIGN_PATTERN)):
     try:
        flight_data=await get_flight_by_callsign(callsign)
 

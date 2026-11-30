@@ -1,0 +1,1 @@
+CALLSIGN_PATTERN = r"^[A-Z]{2,3}[0-9]{1,4}[A-Z]{0,2}$"
