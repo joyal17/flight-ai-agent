@@ -1,11 +1,10 @@
-import re
-from validators.callsign_validator import CALLSIGN_PATTERN
+from validators.callsign_validator import is_valid_callsign
 def extract_callsign(question:str):
     words =question.upper().split()
 
     for word in words:
         clean_word= word.strip("?,.!']:;")
-        if re.fullmatch( CALLSIGN_PATTERN,clean_word):
+        if is_valid_callsign(clean_word):
             return clean_word
 
     return None
