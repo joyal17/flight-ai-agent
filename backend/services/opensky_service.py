@@ -15,7 +15,7 @@ async def get_all_flights():
             raise Exception("Opensky returned an HTTP error") from e 
             
 
-        except httpx.connectError as e:
+        except httpx.ConnectError as e:
             print(f"Connection error: {e}")
             raise Exception("Could not connect to OpenSky") from e
            
