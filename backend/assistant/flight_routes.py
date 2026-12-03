@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException ,Path
 from validators.callsign_validator import CALLSIGN_PATTERN
-from services.opensky_service import (
+from assistant.opensky_service import (
     get_all_flights,
     get_flight_by_callsign
 )

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from services.question_service import extract_callsign
-from services.opensky_service import get_flight_by_callsign
+from assistant.question_service import extract_callsign
+from assistant.opensky_service import get_flight_by_callsign
 
 router =APIRouter()
 
