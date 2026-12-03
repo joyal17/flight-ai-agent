@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from routes.flight_routes import router as flight_router
-from routes.question_routes import router as question_router
+from assistant.flight_routes import router as flight_router
+from assistant.question_routes import router as question_router
 
 app = FastAPI()
 app.include_router(flight_router)
